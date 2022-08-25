@@ -1,0 +1,62 @@
+# Callbacks
+Everything that RFE will check.
+
+## beatHit()
+Checks for a function every beat hit.
+
+## actorAnimFinishCallback(callback)
+Checks for functions when an actor's animation is finished.
+
+Must be used with `addSpriteFinishCallback(actor, callback)`
+
+## create()
+Checks for functions on stage creation. This is basically the function where a lot of your scripting will be in.
+
+## endSong()
+Checks for functions on song end.
+
+## spriteAnimFinishCallback(callback)
+Checks for functions when a sprite's animation is finished.
+
+Must be used with `addSpriteFinishCallback(sprite, callback)`
+
+## postCreate()
+Checks for functions after `create()` is run.
+
+## postSongCountdown()
+Checks for functions after the song countdown ends.
+
+## postUpdate()
+Checks for functions after `update(elapsed)` is run.
+
+## preBeatHit()
+Checks for functions before `beatHit()` is run.
+
+## preSongCountdown()
+Checks for functions before the song countdown begins.
+
+## preStepHit()
+Checks for functions before `stepHit()` is run.
+
+## stepHit()
+Checks for functions every step hit.
+
+## update(elapsed)
+Checks for functions every frame.
+
+Just leave the text `elapsed` in the parameter, as many people use varying frame rates.
+
+## Note Hit functions
+These are functions related to note detection. All will have the parameters of `(noteData, isSustainNote, mustPress, noteType, noteID)`.
+
+### `goodNoteHit()`
+Checks for when the player or CPU hits a good note, or any note that is not counted as a miss.
+
+### `noteMiss()`
+Checks for when the player misses a note, via tapping late or when no note is there.
+
+### `opponentNoteHit()`
+Checks for functions when your opponent hits a note.
+
+### `playerNoteHit()`
+Checks for functions when you correctly hit a note.
