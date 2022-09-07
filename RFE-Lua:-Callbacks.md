@@ -37,7 +37,7 @@ If any sprites are created within this function, they will appear above all othe
 
 ## Note Hit functions
 These are functions related to note detection.\
-All will have the parameters of `(noteData, isSustainNote, mustPress, noteType, noteID)`.
+All will have the parameters of `(noteData, isSustainNote, mustPress, noteType, noteID)`. For example, `goodNoteHit(noteData, isSustainNote, mustPress, noteType, noteID)`.
 
 `goodNoteHit()` - Checks for when the player or CPU hits a good note, or any note that is not counted as a miss.
 
