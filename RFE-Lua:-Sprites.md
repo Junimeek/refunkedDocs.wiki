@@ -141,16 +141,13 @@ Sets the angle of a sprite. Note that this sets the angle _to_ a specific value,
 
 `spriteName` - The name of the sprite.\
 `angle` - Float value. The angle in which to set the sprite to. Using numbers that go beyond a 360 degree rotation will cause it to rotate multiple times (Example: going from 0° to 720° will make the sprite rotate twice).
-
+***
 ### `setSpriteBlendMode(spriteName, mode)`
 Sets the blending mode of a sprite.
 
 `spriteName` - String value. The name of the sprite.\
-`mode` - String value. The blending mode of the sprite.
-
-List of blending modes:
-> blends here
-
+`mode` - String value. The blending mode of the sprite. This can be pretty much any blending mode, so I suggest looking them up and going wild.
+***
 ### `destroySprite(spriteName)` and `killSprite(spriteName)`
 One destroys a sprite, and the other kills a sprite. Since they both basically obliterate a sprite from existence, for all intents and purposes they do the same thing.
 
@@ -160,6 +157,12 @@ One destroys a sprite, and the other kills a sprite. Since they both basically o
 Removes a sprite. A sprite removed with this function can be re-added later by using `addSprite(spriteName)` again.
 
 `spriteName` - String value. The name of the sprite.
+***
+### `addSpriteFinishCallback(spriteName, callbackName)`
+Adds a finishing callback for sprite animations with the name you choose. Use in conjunction with `spriteAnimFinishCallback()` [see Callbacks page].
+
+`spriteName` - String value. The name of the sprite.
+`callbackName` - The name you want to give to your callback. Can be anything as long as it isn't already used by anything else.
 ***
 
 
@@ -174,8 +177,6 @@ Removes a sprite. A sprite removed with this function can be re-added later by u
 
 this stuff down here is just copy-pasted from `LuaReference.txt`, included in the `resources` folder in RFE. **pay no attention to this, as this page is still incomplete...**
 
-addSpriteFinishCallback(sprite-name, callback-name) - Adds a finishing callback for sprite animations with the name you choose.
-
 centerSpriteXY(sprite-name, x(bool), y(bool)) - Centers a sprite on the x/y axis.
 
 flipSpriteXY(sprite-name, x, y) - Flips a sprite's x/y positions.
@@ -189,12 +190,6 @@ giveSpriteMidpointY(sprite-name) - Gives the Y midpoint of a sprite.
 giveSpriteWidth(sprite-name) - Returns a sprite's width.
 
 makeGraphic(sprite-name, width, height, color) - Makes a graphic on an existing sprite.
-
-setSpriteAlpha(sprite-name, alpha) - Sets the alpha of a sprite.
-
-setSpriteAngle(sprite-name, angle) - Sets the angle of a sprite.
-
-setSpriteBlendMode(sprite-name, blend-mode) - Sets the blend mode of a sprite.
 
 setSpriteCamera(sprite-name, camera-name) - Sets a sprite's camera.
 
