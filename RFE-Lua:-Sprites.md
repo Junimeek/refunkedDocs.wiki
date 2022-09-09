@@ -4,7 +4,7 @@ The page related to sprites.
 
 **Note about sprite order:** For the most part, the sprites will appear in the order in which they appear in the lua script. So for your background layer, the background sprite should be the first thing in the `create()` function.
 
-If you want to place a sprite on a layer that's above the actors, you can place those sprites in `postCreate()` instead. Sprites created later in a song using a function such as `curbeat()` will also make new sprites appear on top.
+If you want to place a sprite on a layer that's above the actors, you can place those sprites in `postCreate()` instead. Sprites created later in a song using a function such as `beatHit()` will also make new sprites appear on top.
 
 
 
@@ -134,19 +134,19 @@ Changes the position/ordering of a sprite from what it is by default.
 Sets the alpha of a sprite.
 
 `spriteName` - String value. The name of the sprite.\
-`alpha` - Float value. Can be any number between 0 and 1. `0` is invisible, `0.5` is halfway visible, and `1` is completely visible.
+`alpha` - Integer value. Can be any number between 0 and 1. `0` is invisible, `0.5` is halfway visible, and `1` is completely visible.
 ***
 ### `setSpriteAngle(spriteName, angle)`
 Sets the angle of a sprite. Note that this sets the angle _to_ a specific value, not _by_ a specific amount. Positive is clockwise, and negative is counterclockwise.
 
 `spriteName` - The name of the sprite.\
-`angle` - Float value. The angle in which to set the sprite to. Using numbers that go beyond a 360 degree rotation will cause it to rotate multiple times (Example: going from 0° to 720° will make the sprite rotate twice).
+`angle` - Integer value. The angle in which to set the sprite to. Using numbers that go beyond a 360 degree rotation will cause it to rotate multiple times (Example: going from 0° to 720° will make the sprite rotate twice).
 ***
 ### `setSpriteBlendMode(spriteName, mode)`
 Sets the blending mode of a sprite.
 
 `spriteName` - String value. The name of the sprite.\
-`mode` - String value. The blending mode of the sprite. This can be pretty much any blending mode, so I suggest looking them up and going wild.
+`mode` - String value. The blending mode of the sprite. This can be pretty much any blending mode, so I suggest looking them up and going wild. A few common blending modes are `add`, `multiply`, and `overlay`
 ***
 ### `destroySprite(spriteName)` and `killSprite(spriteName)`
 One destroys a sprite, and the other kills a sprite. Since they both basically obliterate a sprite from existence, for all intents and purposes they do the same thing.
@@ -164,6 +164,13 @@ Adds a finishing callback for sprite animations with the name you choose. Use in
 `spriteName` - String value. The name of the sprite.
 `callbackName` - The name you want to give to your callback. Can be anything as long as it isn't already used by anything else.
 ***
+### `centerSpriteXY(spriteName, x, y)`
+Centers a sprite on the x/y axis.
+
+`spriteName` - The name of the sprite.\
+`x` - Bool value. Centers on x-axis if `true`.\
+`y` - Bool value. Centers on y-axis if `true`.
+***
 
 
 
@@ -177,7 +184,6 @@ Adds a finishing callback for sprite animations with the name you choose. Use in
 
 this stuff down here is just copy-pasted from `LuaReference.txt`, included in the `resources` folder in RFE. **pay no attention to this, as this page is still incomplete...**
 
-centerSpriteXY(sprite-name, x(bool), y(bool)) - Centers a sprite on the x/y axis.
 
 flipSpriteXY(sprite-name, x, y) - Flips a sprite's x/y positions.
 
