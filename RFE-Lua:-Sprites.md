@@ -118,17 +118,17 @@ Sets a new position for a sprite.
 `x` - Integer value. The x-pos of the sprite.\
 `y` - Integer value. The y-pos of the sprite.
 ***
-### `setSpriteVisibility(spriteName, isVisible)`
-Sets the visibility of a sprite.
-
-`spriteName` - String value. The name of a sprite.\
-`isVisibile` - Bool value. `false` toggles visibility off, and `true` toggles visibility on.
-***
 ### `setSpriteOrder(spriteName, position)`
 Changes the position/ordering of a sprite from what it is by default.
 
 `spriteName` - String value. The name of a sprite.\
 `position` - Integer value. This is the position you want to set your sprite to.
+***
+### `setSpriteVisibility(spriteName, isVisible)`
+Sets the visibility of a sprite.
+
+`spriteName` - String value. The name of a sprite.\
+`isVisibile` - Bool value. `false` toggles visibility off, and `true` toggles visibility on.
 ***
 ### `setSpriteAlpha(spriteName, alpha)`
 Sets the alpha of a sprite.
@@ -137,9 +137,10 @@ Sets the alpha of a sprite.
 `alpha` - Integer value. Can be any number between 0 and 1. `0` is invisible, `0.5` is halfway visible, and `1` is completely visible.
 ***
 ### `setSpriteAngle(spriteName, angle)`
-Sets the angle of a sprite. Note that this sets the angle _to_ a specific value, not _by_ a specific amount. Positive is clockwise, and negative is counterclockwise.
+Sets the angle of a sprite.\
+**Note:** This sets the angle _to_ a specific value, not _by_ a specific amount. Positive is clockwise, and negative is counterclockwise.
 
-`spriteName` - The name of the sprite.\
+`spriteName` - String value. The name of the sprite.\
 `angle` - Integer value. The angle in which to set the sprite to. Using numbers that go beyond a 360 degree rotation will cause it to rotate multiple times (Example: going from 0° to 720° will make the sprite rotate twice).
 ***
 ### `setSpriteBlendMode(spriteName, mode)`
@@ -148,8 +149,62 @@ Sets the blending mode of a sprite.
 `spriteName` - String value. The name of the sprite.\
 `mode` - String value. The blending mode of the sprite. This can be pretty much any blending mode, so I suggest looking them up and going wild. A few common blending modes are `add`, `multiply`, and `overlay`
 ***
-### `destroySprite(spriteName)` and `killSprite(spriteName)`
-One destroys a sprite, and the other kills a sprite. Since they both basically obliterate a sprite from existence, for all intents and purposes they do the same thing.
+### `centerSpriteXY(spriteName, x, y)`
+Centers a sprite on the x/y axis.
+
+`spriteName` - String value. The name of the sprite.\
+`x` - Bool value. Centers on x-axis if `true`.\
+`y` - Bool value. Centers on y-axis if `true`.
+***
+### `flipSpriteXY(spriteName, x, y)`
+Flips a sprite's x/y positions.
+
+`spriteName` - String value. The name of the sprite.\
+`x` - Bool value. Flips the sprite's x-axis if `true`.\
+`y` - Bool value. Flips the sprite's y-axis if `true`.
+***
+### `giveSpriteMidpointX(spriteName)`
+Returns the X midpoint of a sprite.
+
+`spriteName` - String value. The name of the sprite.
+***
+### `giveSpriteMidpointY(spriteName)`
+Returns the Y midpoint of a sprite.
+
+`spriteName` - String value. The name of the sprite.
+***
+### `giveSpriteWidth(spriteName)`
+Returns the sprite's width.
+
+`spriteName` - String value. The name of the sprite.
+***
+### `giveSpriteHeight(spriteName)`
+Returns the sprite's height value.
+
+`spriteName` - String value. The name of the sprite.
+***
+### `setSpriteCamera(spriteName, cameraName)`
+Sets a sprite's camera.
+
+`spriteName` - String value. The name of the sprite.\
+`cameraName` - String value. The name you want to give to the camera.
+***
+### `makeGraphic(spriteName, width, height, color)`
+Makes a graphic on an existing sprite.
+
+`spriteName` - String value. The name of the sprite.\
+`width` - Integer value. The width of the graphic.\
+`height` - Integer value. The height of the graphic.\
+`color` - String value. The color of the graphic. Can be a hex color.
+***
+### `addSpriteFinishCallback(spriteName, callbackName)`
+Adds a finishing callback for sprite animations with the name you choose. Use in conjunction with `spriteAnimFinishCallback()` [see Callbacks page].
+
+`spriteName` - String value. The name of the sprite.\
+`callbackName` - String value. The name you want to give to your callback. Can be anything as long as it isn't already used by anything else.
+***
+### `updateSpriteHitbox(spriteName)`
+Updates a sprite's hitbox.
 
 `spriteName` - String value. The name of the sprite.
 ***
@@ -158,45 +213,8 @@ Removes a sprite. A sprite removed with this function can be re-added later by u
 
 `spriteName` - String value. The name of the sprite.
 ***
-### `addSpriteFinishCallback(spriteName, callbackName)`
-Adds a finishing callback for sprite animations with the name you choose. Use in conjunction with `spriteAnimFinishCallback()` [see Callbacks page].
+### `destroySprite(spriteName)` and `killSprite(spriteName)`
+One destroys a sprite, and the other kills a sprite. Since they both basically obliterate a sprite from existence, for all intents and purposes they do the same thing.
 
 `spriteName` - String value. The name of the sprite.
-`callbackName` - The name you want to give to your callback. Can be anything as long as it isn't already used by anything else.
 ***
-### `centerSpriteXY(spriteName, x, y)`
-Centers a sprite on the x/y axis.
-
-`spriteName` - The name of the sprite.\
-`x` - Bool value. Centers on x-axis if `true`.\
-`y` - Bool value. Centers on y-axis if `true`.
-***
-
-
-
-
-
-
-
-
-
-
-
-this stuff down here is just copy-pasted from `LuaReference.txt`, included in the `resources` folder in RFE. **pay no attention to this, as this page is still incomplete...**
-
-
-flipSpriteXY(sprite-name, x, y) - Flips a sprite's x/y positions.
-
-giveSpriteHeight(sprite-name) - Returns a sprite's height.
-
-giveSpriteMidpointX(sprite-name) - Gives the X midpoint of a sprite.
-
-giveSpriteMidpointY(sprite-name) - Gives the Y midpoint of a sprite.
-
-giveSpriteWidth(sprite-name) - Returns a sprite's width.
-
-makeGraphic(sprite-name, width, height, color) - Makes a graphic on an existing sprite.
-
-setSpriteCamera(sprite-name, camera-name) - Sets a sprite's camera.
-
-updateSpriteHitbox(sprite-name) - Updates a sprite's hitbox.
