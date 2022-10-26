@@ -51,8 +51,8 @@ All will have the parameters of `(noteData, isSustainNote, mustPress, noteType, 
 
 ## Other callback functions
 `actorAnimFinishCallback(callbackName)` - Checks for functions when an actor's animation is finished.\
-Callback name is defined using the `addSpriteFinishCallback(actor, callbackName)` function [see Sprites page].
+Callback name is defined using the `addActorFinishCallback(actor, callbackName)` function *[see Actors page]*.
 
 `spriteAnimFinishCallback(callbackName)` - Checks for functions when a sprite's animation is finished.\
-Callback name is defined using the `addSpriteFinishCallback(spriteName, callbackName)` function [see Sprites page].
+Callback name is defined using the `addSpriteFinishCallback(spriteName, callbackName)` function *[see Sprites page]*.
 ***
