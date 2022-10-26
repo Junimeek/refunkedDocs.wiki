@@ -7,12 +7,5 @@ This contains documentation of RFE Lua, as well as changing any of the JSON file
 You can open a new issue for any issues on this wiki.
 
 ```lua
-local creator == false
-function update()
-  if user == Junimeek then
-    creator == true
-  else
-    creator == false
-  end
-end
+local createdBy = Junimeek
 ```
