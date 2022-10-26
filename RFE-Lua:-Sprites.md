@@ -183,6 +183,16 @@ Returns the sprite's height value.
 
 `spriteName` - String value. The name of the sprite.
 ***
+### `giveSpriteX(spriteName)`
+Returns the sprite's x position.
+
+`spriteName` - String value. The name of the sprite.
+***
+### `giveSpriteY(spriteName)`
+Returns the sprite's y position.
+
+`spriteName` - String value. The name of the sprite.
+***
 ### `setSpriteCamera(spriteName, cameraName)`
 Sets a sprite's camera.
 
