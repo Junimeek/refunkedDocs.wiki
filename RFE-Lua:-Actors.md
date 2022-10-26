@@ -86,6 +86,12 @@ Makes an actor play an animation.
 `animation` - String value. The name of the animation as it appears in the character `.json` file.\
 `isForced` - Bool value. Normally, the game will wait for an animation to finish before playing it again. Set this to `true` to force the animation to play anyway.
 ***
+### `addActorFinishCallback(actorName, callbackName)`
+Adds a finishing callback for an actor's animations with the name you choose. Use in conjunction with `actorAnimFinishCallback()` *[see Callbacks page]*.
+
+`actorName` - String value. The actor's name.\
+`callbackName` - String value. The name you would like to give to the callback.
+***
 ### `setActorSpeed(actorName, speed)`
 Sets an actor's animation speed. For example, Girlfriend has a speed of `2` at certain parts in Fresh.
 
@@ -121,12 +127,6 @@ Returns an actor's x position.
 Returns an actor's y position.
 
 `actorName` - String value. The actor's name.
-***
-### `addActorFinishCallback(actorName, callbackName)`
-Adds a finishing callback for an actor's animations with the name you choose. Use in conjunction with `actorAnimFinishCallback()` *[see Callbacks page]*.
-
-`actorName` - String value. The actor's name.\
-`callbackName` - String value. The name you would like to give to the callback.
 ***
 ### `destroyActor(actorName)` and `killActor(actorName)`
 Both will delete an actor. Note that deleting `boyfriend`, `girlfriend`, or `opponent` will crash the game. so uh, dont do that. ~~please~~
