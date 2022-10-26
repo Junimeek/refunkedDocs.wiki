@@ -208,7 +208,7 @@ Makes a graphic on an existing sprite.
 `color` - String value. The color of the graphic. Can be a hex color.
 ***
 ### `addSpriteFinishCallback(spriteName, callbackName)`
-Adds a finishing callback for sprite animations with the name you choose. Use in conjunction with `spriteAnimFinishCallback()` [see Callbacks page].
+Adds a finishing callback for sprite animations with the name you choose. Use in conjunction with `spriteAnimFinishCallback()` *[see Callbacks page]*.
 
 `spriteName` - String value. The name of the sprite.\
 `callbackName` - String value. The name you want to give to your callback. Can be anything as long as it isn't already used by anything else.
